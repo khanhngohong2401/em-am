@@ -288,20 +288,6 @@ main, .footer { position: relative; z-index: 2; }
 .kicker { display: inline-block; margin: 0 0 14px; font-weight: 800; font-style: italic; font-size: .95rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.8); box-shadow: var(--clay-s); }
 .sec-sub { margin-top: 16px; font-size: 1.1rem; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.7); display: inline-block; padding: 8px 14px; border-radius: 14px; }
 
-/* Journey */
-.journey { position: relative; }
-.journey-thread { position: absolute; left: 50%; top: 0; width: 120px; height: 100%; transform: translateX(-50%); overflow: visible; }
-.journey-thread path { fill: none; stroke: var(--tangerine); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.weeks { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(26px, 4vw, 44px); position: relative; }
-.week { width: calc(50% - 60px); background: var(--paper); border-radius: var(--r-l); padding: 22px 24px 24px; box-shadow: var(--clay); position: relative; border-top: 10px solid var(--c); }
-.week:nth-child(even) { margin-left: auto; }
-.week::after { content: ""; position: absolute; top: 34px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 4px solid var(--paper); box-shadow: 0 0 0 3px var(--ink); }
-.week:nth-child(odd)::after { right: -73px; } .week:nth-child(even)::after { left: -73px; }
-.week-tag { display: inline-block; font-weight: 900; font-style: italic; color: var(--cobalt); font-size: .95rem; }
-.week h3 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.8rem); font-style: italic; margin: 6px 0 10px; }
-.js .week { opacity: 0; transform: translateY(60px) rotate(var(--rot, -4deg)) scale(.9); transition: opacity .5s, transform .9s var(--spring); }
-.js .week:nth-child(even) { --rot: 4deg; }
-.js .week.is-in { opacity: 1; transform: none; }
 
 /* Guide */
 .guide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 34px); align-items: start; }
@@ -511,10 +497,6 @@ main, .footer { position: relative; z-index: 2; }
   .odo { font-size: 1.9rem; } .stat--hero .odo { font-size: 3rem; }
   .impact-head { margin: 8px 0 10px; } .impact-head p { display: none; } .impact-head h2 { font-size: 1.9rem; }
   .impact-thanks { font-size: .88rem; margin-top: 8px; padding: 8px 12px; }
-  .weeks { padding-left: 40px; }
-  .journey-thread { left: 18px; transform: none; width: 40px; }
-  .week { width: 100%; } .week:nth-child(even) { margin-left: 0; }
-  .week::after { left: -42px !important; right: auto !important; width: 20px; height: 20px; }
   .fabric-tabs { grid-template-columns: 1fr; }
   .quilt { gap: 5px; padding: 10px; border-radius: 30px; }
   .patch { border-radius: 14px; padding: 6px; gap: 4px; }
@@ -653,10 +635,6 @@ h3 { font-family: var(--f-sub); font-weight: 800; letter-spacing: 0; }
 /* content sections */
 .kicker { font-family: var(--f-ui); font-style: normal; font-weight: 700; color: var(--pink); background: #fff; letter-spacing: .04em; }
 .sec-sub { color: var(--ink); background: rgba(255,255,255,.86); }
-.week-tag { font-family: var(--f-display); font-style: normal; font-size: .8rem; letter-spacing: .06em; color: var(--cobalt); }
-.week { background: #fff; }
-.week::after { border-color: #fff; box-shadow: 0 0 0 3px var(--cobalt); }
-.journey-thread path { stroke: #fff; }
 
 @media (max-width: 1100px) { .impact-photo { display: none; } }
 @media (max-width: 760px) {
@@ -713,7 +691,7 @@ h3 { font-family: var(--f-display); font-weight: 700; }
 :focus-visible { outline: 3px solid var(--t-white); outline-offset: 3px; box-shadow: 0 0 0 6px var(--t-denim); }
 
 /* ---------- fabric surfaces ---------- */
-.card, .week, .stat, .ws-card, .sh-tools, .contact {
+.card, .stat, .ws-card, .sh-tools, .contact {
   background: var(--tex-linen) 0 0 / 128px, var(--t-cream); box-shadow: var(--cloth); border-radius: 22px;
 }
 .stat--hero { background: linear-gradient(135deg, rgba(246,195,77,.28), rgba(242,120,160,.2)), var(--tex-linen) 0 0 / 128px, var(--t-cream); }
@@ -742,7 +720,6 @@ h3 { font-family: var(--f-display); font-weight: 700; }
 .reduce-motion .seam path { animation: none !important; }
 .shelter:nth-child(4n+1) { --seam: var(--t-candy); } .shelter:nth-child(4n+2) { --seam: var(--t-leaf); }
 .shelter:nth-child(4n+3) { --seam: var(--t-sky); } .shelter:nth-child(4n) { --seam: var(--t-gold); }
-.week { --seam: var(--t-sky); } .week:nth-child(even) { --seam: var(--t-candy); }
 .stat { --seam: var(--t-sky); } .stat--hero { --seam: var(--t-candy); }
 
 /* ---------- embroidered display lettering: satin floss, raised off the cloth ---------- */
@@ -842,10 +819,6 @@ h3 { font-family: var(--f-display); font-weight: 700; }
 .patch-name { background: var(--t-white); font-family: var(--f-display); }
 .quilt { background: var(--tex-linen) 0 0 / 128px, var(--t-baby); --seam: var(--t-white); --seam-inset: 7; }
 
-/* ---------- timeline + journey thread ---------- */
-.week-tag { font-family: var(--f-display); color: var(--t-denim); letter-spacing: .04em; }
-.week::after { border-color: var(--t-white); box-shadow: 0 0 0 3px var(--t-candy), 0 3px 6px rgba(89,68,55,.3); }
-.journey-thread path { stroke: var(--t-white); stroke-width: 6; filter: drop-shadow(0 2px 2px rgba(47,79,122,.4)); }
 .odo { color: var(--t-denim); }
 .ws-num { color: var(--t-candy); text-shadow: 2px 2px 0 var(--butter-soft); font-family: var(--f-emb); font-weight: 400; }
 
@@ -923,7 +896,7 @@ h3 { font-family: var(--f-display); font-weight: 700; }
 .seam-hi { stroke: rgba(255,255,255,.75); stroke-width: 1; transform: translate(-.3px, -.5px); }
 .small-seam .seam-thread, .chip .seam-thread, .nav-menu a .seam-thread { stroke-width: 2.2; }
 /* softer linen so text sits calmly on the cloth */
-.card, .week, .stat, .ws-card, .sh-tools, .contact { background: linear-gradient(rgba(248,241,229,.5), rgba(248,241,229,.5)), var(--tex-linen) 0 0 / 128px, var(--t-cream); }
+.card, .stat, .ws-card, .sh-tools, .contact { background: linear-gradient(rgba(248,241,229,.5), rgba(248,241,229,.5)), var(--tex-linen) 0 0 / 128px, var(--t-cream); }
 .impact-head p { color: var(--ink); text-shadow: 0 0 6px #FFFDF6, 0 0 2px #FFFDF6; }
 
 .g-final { font-family: var(--f-emb); font-weight: 400; font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); }
@@ -1048,7 +1021,7 @@ p, li { color: inherit; }
 .member blockquote { color: var(--ink); background: linear-gradient(rgba(251,227,164,.7), rgba(251,227,164,.7)), var(--tex-linen) 0 0 / 128px; }
 
 /* ---------- small things that read better ---------- */
-.week-tag, .odo { color: var(--fl-blue); }
+.odo { color: var(--fl-blue); }
 .stat b { color: var(--ink); }
 .nav-menu a { color: var(--ink); }
 .field-label, .sh-count { color: var(--ink-soft); }
@@ -1093,7 +1066,6 @@ p, li { color: inherit; }
 #workshop, #bed { --th: #B0325F; --th2: #24487C; --th-ring: rgba(176,50,95,.22); }
 #bed { --th: #2D6A3F; --th2: #E0457B; --th-ring: rgba(45,106,63,.24); }
 #impact { --th: #A84E14; --th2: #B0325F; --th-ring: rgba(168,78,20,.24); }
-#journey { --th: #17656D; --th2: #E0457B; --th-ring: rgba(23,101,109,.24); }
 #fabric-guide { --th: #4F3F96; --th2: #C0661A; --th-ring: rgba(79,63,150,.24); }
 #team { --th: #A93B26; --th2: #24487C; --th-ring: rgba(169,59,38,.22); }
 #contact { --th: #24487C; --th2: #E0457B; --th-ring: rgba(36,72,124,.24); }
@@ -1103,7 +1075,7 @@ p, li { color: inherit; }
 /* page-level theme (nav pill + progress thread follow the section you are in) */
 html { --page-th: #2563A8; }
 html[data-theme="story"] { --page-th: #34406A; } html[data-theme="workshop"] { --page-th: #B0325F; } html[data-theme="bed"] { --page-th: #2D6A3F; }
-html[data-theme="impact"] { --page-th: #A84E14; } html[data-theme="journey"] { --page-th: #17656D; } html[data-theme="fabric-guide"] { --page-th: #4F3F96; }
+html[data-theme="impact"] { --page-th: #A84E14; } html[data-theme="fabric-guide"] { --page-th: #4F3F96; }
 html[data-theme="team"] { --page-th: #A93B26; } html[data-theme="contact"] { --page-th: #24487C; } html[data-theme="play"] { --page-th: #8A2F6B; } html[data-theme="ending"] { --page-th: #4A4C8E; }
 .nav-menu a.is-active { color: #fff; background: linear-gradient(var(--page-th), var(--page-th)), var(--tex-felt) 0 0 / 110px; background-blend-mode: multiply; }
 
@@ -1180,3 +1152,22 @@ html[data-theme="team"] { --page-th: #A93B26; } html[data-theme="contact"] { --p
 .ln-eye { stroke: #7E8A9C; stroke-width: 1.1; fill: #F8F1E5; }
 .ln-shine { stroke: rgba(255,255,255,.95); stroke-width: 1; }
 .love-thread.is-heart .lt-needle { opacity: 0; transition: opacity .4s; }
+
+/* ================= v8: the logo is stitched from the first moment ================= */
+/* A 2D stitched logo lives in the page itself, so it starts sewing as soon as the page opens (no waiting for
+   the 3D code). When the 3D world is ready, the finished 3D logo takes over and this one fades out. */
+.hero-logo { position: relative; }
+.no-3d .hero-logo, .no-js .hero-logo { height: clamp(180px, 36vh, 360px); width: min(860px, 94vw); font-size: 1px; padding: 0; color: transparent; -webkit-text-fill-color: transparent; background: none; filter: none; user-select: none; overflow: hidden; }
+.hero-stitch { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; aspect-ratio: 655 / 300; max-width: 89.5vw; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; transition: opacity .7s ease, visibility 0s linear .7s; }
+.logo-3d:not(.no-3d) .hero-stitch { opacity: 0; visibility: hidden; }
+.js .hero-stitch .lg-sew, .js .hero-stitch .lg-run { transform-box: fill-box; transform-origin: 0 50%; animation: lgSweep 2.2s linear .2s both paused; }
+.js .hero-stitch .lg-run { animation-delay: -.15s; }
+.js .hero-stitch .lg-needle { animation: lgNeedle 2.5s linear .2s both paused; }
+.js .hero-stitch .lg-bob { animation: lgBob .34s ease-in-out .2s 6 both paused; }
+.logo-go .hero-stitch .lg-sew, .logo-go .hero-stitch .lg-run, .logo-go .hero-stitch .lg-needle, .logo-go .hero-stitch .lg-bob { animation-play-state: running; }
+.reduce-motion .hero-stitch .lg-sew, .reduce-motion .hero-stitch .lg-run, .reduce-motion .hero-stitch .lg-bob { animation: none; transform: none; }
+.reduce-motion .hero-stitch .lg-needle { animation: none; transform: translate(530px, 58px) rotate(18deg); }
+@keyframes lgSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lgNeedle { 0% { transform: translate(40px, 150px); } 88% { transform: translate(615px, 150px); } 100% { transform: translate(530px, 58px) rotate(18deg); } }
+@keyframes lgBob { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-40px); } 75% { transform: translateY(42px); } }
+.backdrop.bd-fade .bd-layer { transition: opacity .9s ease; }

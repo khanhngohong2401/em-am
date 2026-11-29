@@ -1,4 +1,4 @@
-# Em Ấm — Tài liệu thiết kế (bản v7 "Every stitch tells a story")
+# Em Ấm — Tài liệu thiết kế (bản v8: logo thêu ngay khi mở trang)
 
 ## 1. Ý tưởng tổng — một thế giới thêu tay
 
@@ -15,6 +15,25 @@ Mọi thứ trên trang đều là **vải, chỉ và nỉ**:
 Nhân vật lấy cảm hứng từ hai video tham khảo người dùng gửi: một chó Bichon trắng và một mèo mướp cam 3D. Hai video **chỉ dùng để tham khảo dáng vẻ**: không nhúng, không tải về, không lấy hình ảnh nào từ video.
 
 Website vẫn kể đúng câu chuyện cũ. Nội dung và số liệu giữ nguyên theo báo cáo, chỉ đổi phần nhìn và tương tác.
+
+## 1a00. Bản v8: đổi gì so với v7
+
+Theo yêu cầu của nhóm:
+- **Bỏ phần Journey** (dòng thời gian 10 tuần): đã xoá section `#journey`, link "Journey" trên menu và ở cuối trang, cùng CSS/JS của nó. Số "10 weeks of work" ở phần Impact vẫn giữ.
+- Nút đầu trang đổi chữ từ "Start the journey" thành "Start the story" (nút vẫn dẫn tới `#story`), để không còn nhắc tới phần đã bỏ.
+- **Logo "Em Ấm" bắt đầu thêu ngay khi trang hiện ra**, không phải chờ 3D tải xong (trước đây phải chờ khoảng 5–10 giây).
+
+Cách làm:
+- **Logo thêu 2D nằm sẵn trong trang** (`<svg class="hero-stitch">` trong `index.html`). Nó chỉ cần HTML, CSS và font Coiny, không cần JavaScript 3D.
+  - Kim đi từ trái sang phải. Mũi chỉ chạy viền đi trước, lớp satin màu phủ theo sau. Bốn chữ dùng đúng bốn màu của logo 3D. Thời gian thêu khoảng 2,4 giây.
+  - Logo bắt đầu thêu khi trang đã thật sự hiện lên màn hình (sự kiện `first-contentful-paint`) và font đã sẵn sàng (chờ tối đa 1,5 giây). Vì vậy máy chậm cũng không bỏ lỡ đoạn đầu.
+  - Thêu xong thì có class `logo-sewn`. Khi thế giới 3D sẵn sàng, logo 3D hiện ra **đã thêu xong** (`StitchWord.finish()`), đúng chỗ và đúng cỡ. Logo 2D mờ dần trong 0,7 giây, sau đó Bông và Len đi vào như cũ.
+- **Luồng chính được để rảnh trong lúc thêu:**
+  - Tranh nền thêu 2D của từng phần được vẽ trong **Web Worker** (`js/backdrop-worker.js`, OffscreenCanvas). Mã vẽ được tách sang `js/stitchart.js` (không dùng DOM) để chạy được cả trên trang lẫn trong worker. Trước đây mỗi bức tranh chặn trang khoảng 1,4 giây. Trong lúc chờ, nền là gradient màu của phần đó; tranh xong thì hiện dần. Trình duyệt không có OffscreenCanvas vẫn vẽ trên trang như cũ, mỗi lần một bức khi trình duyệt rảnh.
+  - Bỏ bước "thử tạo WebGL" trong `boot.js` (tốn khoảng 0,7 giây). Nếu WebGL không chạy được, `World` báo lỗi và trang chuyển sang giao diện 2D như trước.
+  - Thế giới 3D bắt đầu dựng **sau khi logo 2D thêu xong** (hoặc ngay khi người xem cuộn, tối đa 3,8 giây), để kim thêu không bị giật.
+- Camera 3D đặt đúng chỗ ngay ở khung hình đầu tiên, không còn trượt từ vị trí mặc định. Trên điện thoại, cú trượt này làm logo 3D lệch khi vừa hiện.
+- Khi giảm chuyển động: logo 2D hiện đủ ngay, không có kim chạy.
 
 ## 1a0. Bản v7 "Every stitch tells a story": đổi gì so với v6
 
@@ -55,7 +74,7 @@ Brief v7 yêu cầu một "phim hoạt hình thêu tay có thể bước vào". 
   - nền vải lanh thật nhân lên trên.
 
   Tranh được vẽ một lần, giữ dạng JPEG nhẹ, và nằm sau một canvas WebGL trong suốt. Trong 3D chỉ còn Bông, Len, các đệm và đồ vật chúng dùng (bàn, giỏ, chậu, máy may, hàng rào, tủ áo). Bỏ hết mây 3D, đảo, nhà, cây và mây bay giữa các cảnh, nên trang nhẹ hơn nhiều. Mặt đất là **thảm thêu phẳng** (vẽ bằng cùng bộ kim chỉ, không đổ bóng sáng), có lớp nhận bóng để nhân vật vẫn "đứng" trên thảm.
-- **Màu chủ đạo theo từng phần.** Mỗi phần có một màu: trang đầu xanh dương, story xanh chàm bão, xưởng may hồng mâm xôi, sân sau xanh lá, impact cam vàng, journey xanh ngọc, fabric guide tím, team đỏ san hô, contact xanh denim, game mận, ending tím hoàng hôn. Khi cuộn sang phần mới, hai bức tranh nền **hoà dần vào nhau** (gradient), và nhãn, tiêu đề, đường viền thẻ, nút nav đổi theo màu đó.
+- **Màu chủ đạo theo từng phần.** Mỗi phần có một màu: trang đầu xanh dương, story xanh chàm bão, xưởng may hồng mâm xôi, sân sau xanh lá, impact cam vàng, fabric guide tím, team đỏ san hô, contact xanh denim, game mận, ending tím hoàng hôn. Khi cuộn sang phần mới, hai bức tranh nền **hoà dần vào nhau** (gradient), và nhãn, tiêu đề, đường viền thẻ, nút nav đổi theo màu đó.
 - **Tiêu đề nổi hơn:** to hơn, thêu bằng màu đậm của phần, có đường chỉ chạy bên dưới, nhãn dải satin lớn hơn. Thẻ tiêu đề trồi lên khi phần đó xuất hiện.
 - **Mưa rõ hơn và có sấm chớp.** Mưa có hai lớp:
   - vệt mưa 3D quanh Bông (760 vệt, 300 trên điện thoại);
@@ -148,7 +167,7 @@ Không còn phim mở màn (v5). Trang hiện ngay; logo tự thêu nhanh trong 
 | 3 | `#workshop` | Xưởng may: phân loại, giặt phơi, đo cắt, may, nhồi bông |
 | 4 | `#bed` | Sân sau: 4 mảnh vải bay vào ghép thành đệm chữ nhật, bông nhồi làm đệm phồng lên, Bông đánh hơi rồi nằm |
 | 5 | `#impact` | **Số "9" thêu trong khung**, treo bằng sợi chỉ (v5: nhỏ hơn, lùi ra sau để không che ảnh); tháp 9 đệm chữ nhật; ảnh thật tuần 10 |
-| 6 | `#journey` → `#play` | Tranh nền 2D đổi màu theo từng phần; 10 tuần, hướng dẫn vải, nhóm, liên hệ, game |
+| 6 | `#fabric-guide` → `#play` | Tranh nền 2D đổi màu theo từng phần; hướng dẫn vải, nhóm, liên hệ, game (phần Journey 10 tuần đã bỏ ở v8) |
 | 7 | `#contact` | Thẻ "Say hi" và **trái tim cuối của Thread of Love** |
 | 8 | `#ending` | Hoàng hôn: Bông và Len ngủ trên 2 đệm |
 
@@ -197,7 +216,7 @@ Game ghi rõ: "This is a pretend bed… It is not a real donation, and our numbe
 
 ## 7. Nội dung và chức năng giữ lại
 
-- Logo, khẩu hiệu, ảnh thật, 5 thành viên, thành tích (9 đệm, 3 kg bông, 10 tuần, 5 thành viên, 8 bài, 100+ người theo dõi, 3000+ lượt tiếp cận), dòng thời gian 10 tuần.
+- Logo, khẩu hiệu, ảnh thật, 5 thành viên, thành tích (9 đệm, 3 kg bông, 10 tuần, 5 thành viên, 8 bài, 100+ người theo dõi, 3000+ lượt tiếp cận). (Dòng thời gian 10 tuần "Journey" đã bỏ ở v8 theo yêu cầu của nhóm.)
 - Hướng dẫn vải Cotton / Jeans / Áo khoác vải dù, kèm video YouTube (chỉ tải khi bấm, dùng youtube-nocookie).
 - (Danh bạ trạm cứu hộ đã bỏ ở v6.)
   - **ô tìm kiếm** không phân biệt dấu ("meo" tìm được "Mèo");
@@ -257,7 +276,7 @@ Công cụ:
 | Tiêu chí | Kết quả |
 |---|---|
 | Nền tranh thêu 2D ở cả 11 phần; nhân vật, đệm và đồ vật vẫn 3D | ✅ chụp từng phần, 1440×900 và 390×844 |
-| Màu chủ đạo đổi theo phần; chuyển từ impact sang journey là gradient (chụp giữa hai phần) | ✅ |
+| Màu chủ đạo đổi theo phần; chuyển từ impact sang journey là gradient (chụp giữa hai phần, bản v6; Journey đã bỏ ở v8) | ✅ |
 | Logo: thân chữ giữa khung, dấu "Ấ" trong khung; nhãn trên logo mờ dần khi cuộn | ✅ |
 | Sấm chớp: tia chớp thêu + loé sáng + nhân vật sáng lên; không có khi giảm chuyển động | ✅ |
 | Xưởng may: đèn sân khấu theo bước; bước 3 có chậu nước, vải xoay, bay lên dây phơi, nhỏ nước | ✅ |

@@ -1,9 +1,21 @@
 // Starts the 3D layer. If WebGL or the three.js CDN is not available, the page keeps working as a normal site.
 import { $, emit, emitOnce, root } from '../core.js';
 
-function webglOK() {
-  try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
-  catch (e) { return false; }
+// Only a cheap check here: making a test WebGL context costs as much as the real one (up to ~0.7 s).
+// If the real one cannot be made, World throws and the page switches to the 2D look (fail below).
+function webglOK() { return !!(window.WebGLRenderingContext || window.WebGL2RenderingContext); }
+
+// Let the 2D logo sew first: building the 3D world keeps the page busy for a moment, which would make the
+// needle stutter. Scrolling (or a slow font) never makes anyone wait long.
+function logoSewn() {
+  const r = document.documentElement;
+  return new Promise((res) => {
+    if (r.classList.contains('logo-sewn') || window.scrollY > 60) return res();
+    const mo = new MutationObserver(() => { if (r.classList.contains('logo-sewn')) { mo.disconnect(); res(); } });
+    mo.observe(r, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('scroll', res, { once: true, passive: true });
+    setTimeout(res, 3800);
+  });
 }
 
 function fail(err) {
@@ -14,6 +26,7 @@ function fail(err) {
 
 async function start() {
   if (!webglOK()) return fail('WebGL not supported');
+  await logoSewn();
   let World;
   try { ({ World } = await import('./world.js')); }
   catch (e) { return fail(e); }

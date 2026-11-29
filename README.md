@@ -5,6 +5,11 @@ Toàn bộ nội dung hiển thị bằng **tiếng Anh dễ hiểu (khoảng IE
 
 Phong cách (bản v6 "Sewn Pictures"): **nền là tranh thêu 2D** (trời, mây, đồi, tường xưởng may thêu bằng mũi satin, mũi chạy, mũi chữ thập trên vải lanh), còn **Bông, Len, đệm và đồ vật là 3D**. Mỗi phần có **màu chủ đạo riêng**; khi cuộn sang phần mới, nền chuyển màu từ từ như gradient. Chữ nằm trên thẻ vải lanh, màu mực đậm.
 
+Bản v8:
+- Bỏ phần Journey (dòng thời gian 10 tuần) theo yêu cầu của nhóm.
+- Logo "Em Ấm" thêu ngay khi trang hiện ra (logo 2D có sẵn trong trang). Logo 3D tiếp quản khi 3D sẵn sàng.
+- Tranh nền vẽ ở Web Worker, 3D dựng sau khi logo thêu xong, nên trang không đứng hình lúc mở.
+
 Bản v7 "Every stitch tells a story" thêm:
 - **mở màn:** nền nhạt như vải lanh rồi đầy màu; Bông và Len lần lượt đi vào;
 - **sợi chỉ hồng xuyên suốt trang:** có kim dẫn chỉ, kết thành trái tim;
@@ -38,6 +43,8 @@ em-am-site/
 │  ├─ core.js            # helper + event bus nối HTML với thế giới 3D
 │  ├─ ui.js              # nav, beat theo cuộn, stepper xưởng may, đường may SVG (stitchify), Thread of Love…
 │  ├─ backdrop.js        # nền tranh thêu 2D cho từng phần, màu chủ đạo, mưa và sấm chớp 2D
+│  ├─ stitchart.js       # bộ kim chỉ vẽ tranh nền (không dùng DOM, chạy được trong worker)
+│  ├─ backdrop-worker.js # vẽ tranh nền ở luồng phụ để trang không bị đứng
 │  ├─ smooth.js          # cuộn chuột mượt; touch + reduced motion giữ cuộn gốc
 │  └─ 3d/
 │     ├─ boot.js         # kiểm tra WebGL, khởi động World, lazy-load viewer + game
@@ -62,7 +69,7 @@ em-am-site/
 
 | Muốn sửa | Ở đâu |
 |---|---|
-| Chữ, số liệu, tuần dự án, thành viên | `index.html` (tìm theo `id` của section: `#impact`, `#journey`, `#team`…) |
+| Chữ, số liệu, tuần dự án, thành viên | `index.html` (tìm theo `id` của section: `#impact`, `#fabric-guide`, `#team`…) |
 | Màu chủ đạo và tranh nền của từng phần | bảng `THEMES` và các hàm vẽ trong `ART` ở `js/backdrop.js`; màu tiêu đề tương ứng là biến `--th` theo `id` trong khối v6 của `css/style.css` |
 | Câu trích của thành viên | `index.html`, mục `#team`, thẻ `blockquote` của từng người (đang lấy nguyên văn phần "Lessons learned" trong báo cáo) |
 | Màu chữ, font, thẻ vải | khối `v5 · CLEAR STITCHES` cuối `css/style.css` (biến `--ink`, `--fl-blue`, `--fl-rasp`, `--fl-leaf`); màu chỉ của từng thẻ là biến `--seam` |

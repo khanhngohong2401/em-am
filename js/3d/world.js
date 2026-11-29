@@ -250,7 +250,11 @@ export class World {
       if (this.logo) return;
       const w = new StitchWord('EM ẤM', { font: 'Coiny', size: 1, colors: ['#F278A0', '#F6C34D', '#81BE88', '#56B7E8'], speed: 1.6 });
       w.group.position.set(0, 2.6, -1.6); this.logoBase = V(0, 2.6, -1.6);
-      g.add(w.group); requestAnimationFrame(() => this.fitLogo()); this.logo = w; this.logoT = 0;
+      g.add(w.group); requestAnimationFrame(() => this.fitLogo()); this.logo = w; this.logoT = -1;
+      // the page already shows a 2D logo that starts sewing at once (index.html). This one waits, hidden, until
+      // that one is finished, then takes over already sewn. Its shaders compile now, so there is no hitch later.
+      try { const job = this.renderer.compileAsync && this.renderer.compileAsync(w.group, this.camera, this.scene); if (job) job.catch(() => {}); } catch (e) { /* drawn on first use instead */ }
+      w.group.visible = false;
     };
     const fonts = document.fonts && document.fonts.load ? document.fonts.load('400 220px "Coiny"', 'Em Ấm') : Promise.resolve();
     Promise.race([fonts, new Promise((r) => setTimeout(r, 2500))]).then(makeLogo, makeLogo);
@@ -280,6 +284,9 @@ export class World {
         s.pins.forEach((pi, j) => { const v = s.c.pins.get(pi); v.set(cx + (j ? 0.27 : -0.27) * Math.cos(a + 1.5), cy + Math.sin(t * 1.3 + j + i) * 0.05, cz + (j ? 0.27 : -0.27) * Math.sin(a + 1.5)); });
         s.c.step(dt, { wind: V(Math.sin(t * 0.7 + i) * 1.2, 1.6, Math.cos(t * 0.5 + i) * 1.2).multiplyScalar(this.calm ? 0 : 1), windGain: 1 });
       });
+      if (this.logo && this.logoT < 0 && (this.calm || document.documentElement.classList.contains('logo-sewn'))) {
+        this.logo.finish(); this.logo.group.visible = true; this.logoT = 2; document.documentElement.classList.add('logo-3d');
+      }
       if (this.introPending && this.logo && this.logoT > 0.25) { this.introPending = false; this.wakeIntro(); }
       // logo: inflate in, breathe, lean to the pointer
       if (this.logo) {
@@ -1208,7 +1215,7 @@ export class World {
     for (const c of list) { const h = this.ray.intersectObject(c.root, true)[0]; if (h && h.object !== c.shadow && (!best || h.distance < best.point.distance)) best = { kind: 'creature', c, point: h }; }
     if (best) return { kind: 'creature', c: best.c, point: best.point.point };
     if (W.group.visible) {
-      if (this.logo) { const lh = this.ray.intersectObject(this.logo.group, true).find((h) => h.object.userData.letter); if (lh) return { kind: 'letter', L: lh.object.userData.letter, point: lh.point }; } // the hoop itself is not a letter
+      if (this.logo && this.logo.group.visible) { const lh = this.ray.intersectObject(this.logo.group, true).find((h) => h.object.userData.letter); if (lh) return { kind: 'letter', L: lh.object.userData.letter, point: lh.point }; } // the hoop itself is not a letter
       const bi = this.bubbles.hit(this.ray.ray, (v) => v.add(W.group.position));
       if (bi >= 0) return { kind: 'bubble', i: bi };
     }
@@ -1306,6 +1313,8 @@ export class World {
     const right = V(1, 0, 0).applyQuaternion(this.camera.quaternion);
     C.pos.addScaledVector(right, this.mouseS.x * 0.4 * par).addScaledVector(V(0, 1, 0), this.mouseS.y * 0.22 * par);
     if (C.cur === 'welcome') { const kk = 1 - k; const a = C.pos.clone(), b = C.look.clone(); this.heroAdjust(a, b); C.pos.lerp(a, kk); C.look.lerp(b, kk); }
+    // the very first frame starts exactly in place (no glide from a default spot: the logo must not jump)
+    if (!this._camInit) { this._camInit = true; this.camPosS.copy(C.pos); this.camLookS.copy(C.look); }
     const sm = this.calm || this.snap ? 1 : 1 - Math.exp(-dt * 4.2); // frame-rate independent smoothing
     this.camPosS.lerp(C.pos, sm); this.camLookS.lerp(C.look, sm);
     if (this.camPosS.distanceTo(C.pos) > 60) { this.camPosS.copy(C.pos); this.camLookS.copy(C.look); }

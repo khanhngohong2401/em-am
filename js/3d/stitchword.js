@@ -118,6 +118,8 @@ export class StitchWord {
     const hw = this.hoopL ? this.hoopL.squash : 0;
     this.inner.rotation.set(this.lean.y + (calm ? 0 : Math.sin(t * 0.7) * 0.02) + hw * 0.4, this.lean.x + (calm ? 0 : Math.sin(t * 0.5) * 0.04), (calm ? 0 : Math.sin(t * 0.6) * 0.015) + hw * 0.15);
   }
+  /** Jump to the end: every letter fully sewn, needle parked (the 2D logo in the page already did the sewing). */
+  finish() { this.started = true; this.prog = this.letters.length; this.letters.forEach((L) => L.art.userData.reveal(1)); this.parkNeedle(); }
   get finished() { return this.prog >= this.letters.length; }
   poke(L, amt = 0.28) { if (!L) return; L.sv -= amt * 9; }
 }

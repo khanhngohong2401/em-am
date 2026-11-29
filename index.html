@@ -22,6 +22,20 @@
     // motion is always on, unless the device itself asks for reduced motion (accessibility setting)
     try { localStorage.removeItem('emam-motion'); } catch (e) {} // forget the old on/off button's choice
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('reduce-motion');
+    // The stitched logo (2D, in the page itself) starts sewing the moment the page is on screen (first paint)
+    // and its font is ready (max 1.5 s), so nobody misses the start. When the 3D world is ready it takes over
+    // with the finished 3D logo (see world.js).
+    var go = function () { if (h.classList.contains('logo-go')) return; h.classList.add('logo-go'); setTimeout(function () { h.classList.add('logo-sewn'); }, 2600); };
+    if (h.classList.contains('reduce-motion')) { h.classList.add('logo-go'); h.classList.add('logo-sewn'); }
+    else {
+      var font = false, shown = false, both = function () { if (font && shown) go(); };
+      var fontOK = function () { font = true; both(); };
+      try { d.fonts.load('400 100px "Coiny"', 'EM \u1EA4M').then(fontOK, fontOK); } catch (e) { font = true; }
+      setTimeout(fontOK, 1500);
+      try { new PerformanceObserver(function (l) { if (l.getEntriesByName('first-contentful-paint').length) { shown = true; both(); } }).observe({ type: 'paint', buffered: true }); }
+      catch (e) { shown = true; }
+      setTimeout(go, 6000); // never stay unsewn
+    }
   })(document);
 </script>
 <script type="importmap">
@@ -73,7 +87,6 @@
       <li><a href="#story" data-nav="story">Story</a></li>
       <li><a href="#workshop" data-nav="workshop">Workshop</a></li>
       <li><a href="#impact" data-nav="impact">Impact</a></li>
-      <li><a href="#journey" data-nav="journey">Journey</a></li>
       <li><a href="#fabric-guide" data-nav="fabric-guide">Fabric guide</a></li>
       <li><a href="#team" data-nav="team">Team</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
@@ -94,14 +107,45 @@
     <div class="hero-copy">
       <p class="hero-kicker">A student non-profit project · HCMUT</p>
       <h1 class="hero-title">
-        <span class="hero-logo" lang="vi">Em Ấm</span>
+        <span class="hero-logo" lang="vi">Em Ấm
+        <svg class="hero-stitch" viewBox="0 0 655 300" aria-hidden="true" focusable="false" font-family="Coiny, 'Baloo 2', sans-serif" font-size="145.45">
+          <defs>
+            <linearGradient id="lgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3C0"/><stop offset=".55" stop-color="#E4C08C"/><stop offset="1" stop-color="#C99A62"/></linearGradient>
+            <pattern id="lgWeave" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F8F4EC"/><path d="M0 3h6M3 0v6" stroke="#EAE2D4" stroke-width=".8"/></pattern>
+            <pattern id="lgSatin" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><rect width="7" height="2.4" fill="#fff" opacity=".34"/><rect y="4.4" width="7" height="1.2" fill="#000" opacity=".1"/></pattern>
+            <clipPath id="lgSewClip"><rect class="lg-sew" x="40" y="14" width="575" height="222"/></clipPath>
+            <clipPath id="lgRunClip"><rect class="lg-run" x="40" y="14" width="575" height="222"/></clipPath>
+            <text id="lg1" x="57.6" y="200">E</text><text id="lg2" x="164.9" y="200">M</text><text id="lg3" x="344.8" y="200">Ấ</text><text id="lg4" x="458.9" y="200">M</text>
+          </defs>
+          <ellipse cx="327.6" cy="157" rx="322" ry="137" fill="#594437" opacity=".16"/>
+          <ellipse cx="327.6" cy="150" rx="304" ry="119" fill="url(#lgWeave)"/>
+          <ellipse cx="327.6" cy="150" rx="316" ry="131" fill="none" stroke="url(#lgWood)" stroke-width="20"/>
+          <ellipse cx="327.6" cy="150" rx="306" ry="121" fill="none" stroke="#D7B585" stroke-width="3"/>
+          <ellipse cx="327.6" cy="148" rx="318" ry="133" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+          <rect x="316" y="6" width="24" height="16" rx="4" fill="#D9B25C" stroke="#A9842F" stroke-width="2"/>
+          <g clip-path="url(#lgRunClip)" fill="none" stroke-width="3.4" stroke-dasharray="8 6" stroke-linecap="round">
+            <use href="#lg1" stroke="#C24F78"/><use href="#lg2" stroke="#C08F1F"/><use href="#lg3" stroke="#4E8A57"/><use href="#lg4" stroke="#2A80B3"/>
+          </g>
+          <g clip-path="url(#lgSewClip)" filter="url(#puff)">
+            <g stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+              <use href="#lg1" fill="#F278A0" stroke="#C24F78"/><use href="#lg2" fill="#F6C34D" stroke="#C08F1F"/><use href="#lg3" fill="#81BE88" stroke="#4E8A57"/><use href="#lg4" fill="#56B7E8" stroke="#2A80B3"/>
+            </g>
+            <g fill="url(#lgSatin)"><use href="#lg1"/><use href="#lg2"/><use href="#lg3"/><use href="#lg4"/></g>
+          </g>
+          <g class="lg-needle" transform="translate(530 58) rotate(18)"><g class="lg-bob"><g transform="rotate(-38)">
+            <path d="M0 -56 C 20 -84, 44 -58, 70 -90" fill="none" stroke="#F278A0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M0 0 L0 -66" stroke="#9AA7B8" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M-1 -8 L-1 -60" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+            <ellipse cx="0" cy="-57" rx="1.4" ry="5" fill="#F8F4EC"/>
+          </g></g></g>
+        </svg></span>
         <span class="hero-slogan" lang="vi">Gom chút cũ, may thành chút thương.</span>
         <span class="hero-sub">Gather a little old, sew a little love.</span>
         <svg class="hero-floss" viewBox="0 0 360 40" aria-hidden="true" focusable="false"><defs><mask id="hfMask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="380" height="60"><path class="hf-mask" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/></mask></defs><path class="hf-shadow" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/><path class="hf-base" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/><path class="hf-twist" mask="url(#hfMask)" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/></svg>
       </h1>
       <p class="hero-desc">Old clothes and fabric scraps, sewn into <strong>soft, washable beds</strong> for rescue dogs.</p>
       <div class="hero-ctas">
-        <a class="btn btn-candy" href="#story">Start the journey <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></a>
+        <a class="btn btn-candy" href="#story">Start the story <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></a>
         <a class="btn btn-glass" href="#impact">See what we did</a>
       </div>
     </div>
@@ -199,28 +243,6 @@
       <figcaption>Week 10: our beds, all ready to go. A real photo from our project.</figcaption>
     </figure>
     <p class="impact-thanks" data-beat="0.82,1.01">The shelter said <b>thank you</b>, and the dogs got softer places to sleep.</p>
-  </div>
-</section>
-
-<!-- ===== JOURNEY (10 weeks) ===== -->
-<section class="content sec-journey" id="journey" data-scene="sky">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="kicker">10 weeks · one thread</p>
-      <h2 class="puffy puffy--md" data-split="drop">Our journey, week by week</h2>
-    </header>
-    <div class="journey">
-      <svg class="journey-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path id="journeyPath" d="M50 0 C 90 80, 10 160, 50 250 S 90 420, 50 500 S 10 660, 50 750 S 90 920, 50 1000"/></svg>
-      <ol class="weeks" id="weeks">
-        <li class="week" style="--c:var(--butter)"><span class="week-tag">Week 1</span><h3>A big idea</h3><p>We set our goal, shared the jobs, and made a fanpage and a logo. We talked with a rescue shelter. They said yes, the dogs needed beds!</p></li>
-        <li class="week" style="--c:var(--bubble)"><span class="week-tag">Week 2</span><h3>Calling for fabric</h3><p>We asked people for old clothes, scraps and extra fabric. A fanpage alone was not enough, so we decided to build a website too.</p></li>
-        <li class="week" style="--c:var(--mint)"><span class="week-tag">Week 3</span><h3>First fabric arrives</h3><p>The first fabric came from kind donors and fabric shops. We shared our progress and made a demo website.</p></li>
-        <li class="week" style="--c:var(--sky)"><span class="week-tag">Week 4</span><h3>Website is live!</h3><p>Our website went online, so more people could read our story.</p></li>
-        <li class="week" style="--c:var(--lilac)"><span class="week-tag">Weeks 5–6</span><h3>Getting ready</h3><p>We gathered more fabric and got it ready for work.</p></li>
-        <li class="week" style="--c:var(--tangerine-soft)"><span class="week-tag">Weeks 7–9</span><h3>Making the beds</h3><p>We sorted, washed, dried, measured and cut. Then we sewed, filled and closed every bed.</p></li>
-        <li class="week week--last" style="--c:var(--butter)"><span class="week-tag">Week 10</span><h3>Delivery day</h3><p>We gave 9 beds to the shelter, made a recap video and wrote our final report.</p></li>
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -458,7 +480,7 @@
         <button class="btn btn-glass" type="button" id="shareBtn">Share the story</button>
       </div>
       <nav class="ending-nav" aria-label="Go back to a part of the story">
-        <a href="#home">Home</a><a href="#story">Story</a><a href="#workshop">Workshop</a><a href="#impact">Impact</a><a href="#journey">Journey</a><a href="#fabric-guide">Fabric guide</a><a href="#team">Team</a><a href="#play">Sew a bed</a>
+        <a href="#home">Home</a><a href="#story">Story</a><a href="#workshop">Workshop</a><a href="#impact">Impact</a><a href="#fabric-guide">Fabric guide</a><a href="#team">Team</a><a href="#play">Sew a bed</a>
       </nav>
       <p class="ending-note">Bông and Len are our cartoon friends. Our 9 real beds went to rescue dogs. Shh… they are sleeping.</p>
     </div>

@@ -155,7 +155,7 @@ function drawLove() {
 }
 
 /* ---------------- Nav ---------------- */
-const NAV_MAP = { home: 'home', story: 'story', workshop: 'workshop', bed: 'workshop', impact: 'impact', journey: 'journey', 'fabric-guide': 'fabric-guide', team: 'team', contact: 'contact', play: 'contact', ending: 'contact' };
+const NAV_MAP = { home: 'home', story: 'story', workshop: 'workshop', bed: 'workshop', impact: 'impact', 'fabric-guide': 'fabric-guide', team: 'team', contact: 'contact', play: 'contact', ending: 'contact' };
 let navLinks = [], navSecs = [], navCur = '';
 function initNav() {
   const nav = $('#nav'), burger = $('#navBurger');
@@ -260,23 +260,6 @@ function rollOdo(el, on) {
   });
 }
 
-/* ---------------- Journey: the thread draws itself as you scroll ---------------- */
-let jSec, jPath, jLen = 0;
-function initJourney() {
-  jSec = $('#journey'); jPath = $('#journeyPath');
-  if (jPath) { jLen = jPath.getTotalLength(); jPath.style.strokeDasharray = jLen; jPath.style.strokeDashoffset = jLen; }
-  const items = $$('.week');
-  if (!('IntersectionObserver' in window)) { items.forEach((i) => i.classList.add('is-in')); return; }
-  const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
-  items.forEach((i) => io.observe(i));
-}
-function updateJourney() {
-  if (!jPath) return;
-  const r = jSec.getBoundingClientRect(), vh = window.innerHeight;
-  const p = clamp((vh * 0.7 - r.top) / r.height);
-  jPath.style.strokeDashoffset = (jLen * (1 - p)).toFixed(1);
-}
-
 /* ---------------- Fabric guide (tabs) ---------------- */
 function initGuide() {
   const tabs = $$('.ftab');
@@ -377,7 +360,7 @@ function initMagnetic() {
 
 /* ---------------- One scroll loop for the UI ---------------- */
 let ticking = false;
-function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; updateNav(); updateScenes(); updateJourney(); drawLove(); }); }
+function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; updateNav(); updateScenes(); drawLove(); }); }
 
 /* ---------------- Heading cards rise into place when their section arrives ---------------- */
 function initHeads() {
@@ -401,12 +384,12 @@ function initWake() {
 function init() {
   root.classList.add('intro-done');
   initBackdrop(); initHeads(); initWake();
-  initSplit(); initNav(); initMotion(); initScenes(); initJourney(); initGuide(); initYT(); initTeam(); initShare(); initPets(); initMagnetic(); stitchify(); initLoveThread();
+  initSplit(); initNav(); initMotion(); initScenes(); initGuide(); initYT(); initTeam(); initShare(); initPets(); initMagnetic(); stitchify(); initLoveThread();
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
   // If the 3D world never shows up (old browser, offline CDN), switch to the 2D look
-  const fail = setTimeout(() => { if (!hasFired('world:ready')) root.classList.add('no-3d'); }, 9000);
+  const fail = setTimeout(() => { if (!hasFired('world:ready')) root.classList.add('no-3d'); }, 13000);
   on('world:ready', () => { clearTimeout(fail); root.classList.remove('no-3d'); });
   on('world:fail', () => { clearTimeout(fail); root.classList.add('no-3d'); });
 }
