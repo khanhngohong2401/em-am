@@ -30,6 +30,11 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
+<!-- start downloading the 3D code right away (it is only run after the page is shown) -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="js/3d/world.js"><link rel="modulepreload" href="js/3d/creatures.js"><link rel="modulepreload" href="js/3d/materials.js">
+<link rel="modulepreload" href="js/3d/fur.js"><link rel="modulepreload" href="js/3d/textile.js"><link rel="modulepreload" href="js/3d/props.js">
+<link rel="modulepreload" href="js/3d/sky.js"><link rel="modulepreload" href="js/3d/stitchword.js"><link rel="modulepreload" href="js/3d/cloth.js">
 <script type="module" src="js/smooth.js"></script>
 <script type="module" src="js/ui.js"></script>
 <script type="module" src="js/3d/boot.js"></script>

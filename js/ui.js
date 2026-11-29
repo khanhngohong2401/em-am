@@ -394,7 +394,7 @@ function initWake() {
   root.classList.add('is-waking');
   let done = false;
   const go = () => { if (done) return; done = true; root.classList.add('is-awake'); setTimeout(() => root.classList.remove('is-waking', 'is-awake'), 3200); };
-  on('world:awake', go); setTimeout(go, 3500);
+  on('world:awake', go); setTimeout(go, 1600); // never sit pale while the 3D is still loading
   addEventListener('scroll', go, { once: true, passive: true });
 }
 

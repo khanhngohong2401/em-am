@@ -20,10 +20,13 @@ async function start() {
   const canvas = $('#world');
   let world;
   try {
-    world = new World(canvas);
-    world.frame();
-    world.start();
+    const mark = (n) => performance.mark && performance.mark('emam:' + n); // timing marks (DevTools → Performance)
+    mark('build'); world = new World(canvas); await world.init(); mark('built');
     window.__emam = world; // handy for debugging in the console
+    // compile the first scene's shaders in parallel before drawing: no frozen page while the GPU prepares
+    await world.prepare(); mark('compiled');
+    world.frame(); mark('first-frame');
+    world.start();
   } catch (e) { return fail(e); }
   requestAnimationFrame(() => emitOnce('world:ready'));
 

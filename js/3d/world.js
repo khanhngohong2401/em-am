@@ -34,6 +34,8 @@ const SKY = {
 };
 const SHIFT = { welcome: 0, fabric: (p) => (p > 0.31 && p < 0.65 ? -0.2 : 0.2), workshop: 0.2, bed: (p) => (p > 0.31 && p < 0.68 ? -0.17 : 0.17), impact: 0.2, sky: 0, ending: 0 };
 const shiftOf = (key, p) => { const v = SHIFT[key]; return typeof v === 'function' ? v(p) : v ?? 0; };
+const BUILD = { welcome: 'buildWelcome', fabric: 'buildFabric', workshop: 'buildWorkshop', bed: 'buildBed', impact: 'buildImpact', sky: 'buildSky', ending: 'buildEnding' };
+const ORDER_3D = ['welcome', 'fabric', 'workshop', 'bed', 'impact', 'sky', 'ending'];
 const ORIGIN = { welcome: V(0, 0, 0), fabric: V(0, 0, -60), workshop: V(60, 0, -60), bed: V(120, 0, -60), impact: V(120, 0, -140), sky: V(60, 40, -220), ending: V(0, 0, -300) };
 
 export class World {
@@ -81,7 +83,18 @@ export class World {
       cloud: S.cloudMaterial()
     };
 
-    this.buildWelcome(); this.buildFabric(); this.buildWorkshop(); this.buildBed(); this.buildImpact(); this.buildSky(); this.buildEnding();
+    // Only the first scene is built now (each scene costs ~0.3 s of main-thread work). The others are built
+    // one by one while the browser is idle (idleBuild), or at once if you scroll to one before that (ensure).
+    // (the first scene itself is built by init(), in small steps)
+  }
+  /**
+   * Build the first scene in small steps. Between steps the browser gets a moment to scroll, react to clicks
+   * and paint, so the page never freezes for more than a fraction of a second while the 3D world is made.
+   */
+  async init() {
+    const pause = () => new Promise((r) => setTimeout(r, 0));
+    await pause();
+    await this.buildWelcome(pause);
     this.buildFx();
     this.measure();
     this.bind();
@@ -99,7 +112,39 @@ export class World {
     this.places[key] = { group: g, cam: null, update: null, creatures: [], visible: true, p: 0 };
     return this.places[key];
   }
-  addCreature(pl, c) { pl.group.add(c.root); pl.creatures.push(c); this.creatures.push(c); c.place = pl; return c; }
+  addCreature(pl, c) { pl.group.add(c.root); pl.creatures.push(c); this.creatures.push(c); c.place = pl; c.calm = !!this.calm; return c; }
+  /** Build a scene the first time it is needed. */
+  ensure(key) {
+    if (!this.places[key] && BUILD[key]) {
+      this[BUILD[key]]();
+      const pl = this.places[key]; if (pl) pl.group.visible = false;
+      this.creatures.forEach((c) => { c.calm = !!this.calm; });
+    }
+    return this.places[key];
+  }
+  /** Build (and compile the shaders of) the remaining scenes in story order, one per idle moment. */
+  idleBuild() {
+    if (this._idleB) return; this._idleB = true;
+    const r = this.renderer;
+    const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 150));
+    const next = () => {
+      const key = ORDER_3D.find((k) => !this.places[k] || !this.places[k].compiled);
+      if (!key) return;
+      const pl = this.ensure(key); pl.compiled = true;
+      const was = pl.group.visible; pl.group.visible = true;
+      let job; try { job = r.compileAsync ? r.compileAsync(pl.group, this.camera, this.scene) : null; } catch (e) { job = null; }
+      pl.group.visible = was;
+      Promise.resolve(job).catch(() => {}).then(() => idle(next));
+    };
+    idle(next);
+  }
+  /** Before the very first frame: compile the first scene's shaders in parallel (the page stays responsive). */
+  prepare() {
+    const r = this.renderer;
+    if (!r.compileAsync) return Promise.resolve();
+    let job; try { job = r.compileAsync(this.scene, this.camera); } catch (e) { return Promise.resolve(); }
+    return Promise.race([Promise.resolve(job).catch(() => {}), new Promise((res) => setTimeout(res, 4000))]);
+  }
   local(pl, v) { return v.clone().add(pl.group.position); }
   cloud(g, x, y, z, o = {}) { const c = S.cloud3d({ material: this.mats.cloud, ...o }); c.position.set(x, y, z); g.add(c); return c; }
   far(g, list) { list.forEach(([x, y, z, s, seed, op]) => { const f = S.farCloud(seed, s, op ?? 1); f.position.set(x, y, z); g.add(f); }); }
@@ -166,23 +211,28 @@ export class World {
   /* ================================================================ */
   /* 01 WELCOME — a cloud stage, the balloon logo, Bông & Len          */
   /* ================================================================ */
-  buildWelcome() {
+  async buildWelcome(pause = () => null) {
     const pl = this.place('welcome'), g = pl.group;
     // stage: a walkable cloud, with a sea of clouds far below
     // a picnic quilt to sit on (the sky, sun and hills behind are the 2D embroidered backdrop)
     this.rug(g, 8.8, 6.6, { base: '#FFF4DF', border: '#56B7E8', line: '#F278A0', edge: '#2563A8' }, { z: 0.4, seed: 1 });
+    await pause();
 
     // Bông's bed and Len's tower of folded fabric
     const HS = this.heroScale = 1.3; // the hero friends sit closest to the camera: a touch bigger
     const bd = P.patchBed({ r: 0.74 }); bd.position.set(-1.0, 0, 0.55); bd.scale.setScalar(HS); g.add(bd);
+    await pause();
     const stack = P.fabricStack(); stack.position.set(1.3, 0, 0.15); stack.rotation.y = -0.3; stack.scale.setScalar(HS); stack.userData.top *= HS; g.add(stack);
+    await pause();
     const sp = P.spool({ h: 0.8, r: 0.24, color: '#F278A0' }); sp.position.set(2.15, 0, -0.45); g.add(sp);
     const sp2 = P.spool({ h: 0.48, r: 0.2, color: '#81BE88', yarn: 'yarn-mint' }); sp2.position.set(-2.4, 0, -0.2); g.add(sp2);
     const yarn = P.yarnBall({ r: 0.22 }); yarn.position.set(0.3, 0.22, 1.6); g.add(yarn);
     this.yarn = { o: yarn, vel: V(), drag: false, r: 0.22, home: V(0.3, 0.22, 1.6), spoolTop: V(2.15, 0.5, -0.45), R: 3.4 };
     this.yarnThread = new THREE.Mesh(new THREE.BufferGeometry(), clay('#F6C34D', { sheen: 0.8 })); this.yarnThread.castShadow = true; g.add(this.yarnThread);
 
+    await pause();
     const dog = this.addCreature(pl, new Dog()); dog.setPos(-1.0, bd.userData.top * HS, 0.55); dog.setHeading(0.3); dog.setState('sit'); dog.rest = 'sit'; dog.root.scale.setScalar(HS);
+    await pause();
     const cat = this.addCreature(pl, new Cat()); cat.setPos(1.3, stack.userData.top, 0.15); cat.setHeading(-0.45); cat.setState('sit'); cat.rest = 'sit'; cat.root.scale.setScalar(HS);
     this.wDog = dog; this.wCat = cat; this.wStack = stack; this.wBed = bd;
     this.yarnChase = 0; this.pops = 0;
@@ -1073,12 +1123,12 @@ export class World {
     const cur = Sg[i], next = Sg[i + 1];
     const pCur = clamp((y - cur.top) / Math.max(1, cur.h - vh));
     const tr = next ? clamp((y + vh - next.top) / vh) : 0;
-    const A = this.places[cur.key];
+    const A = this.ensure(cur.key);
     A.p = pCur;
     const ca = A.cam(pCur), pos = ca.pos.add(A.group.position), look = ca.look.add(A.group.position);
     let k = 0, keyB = null;
     if (next && tr > 0) {
-      const B = this.places[next.key];
+      const B = this.ensure(next.key);
       B.p = 0; keyB = next.key;
       const cb = B.cam(0), pb = cb.pos.add(B.group.position), lb = cb.look.add(B.group.position);
       k = this.calm ? (tr > 0.5 ? 1 : 0) : ease(tr);
@@ -1138,7 +1188,11 @@ export class World {
       if (who === 'bubble') { const i = this.bubbles.items.findIndex((b) => !b.popping && b.pos.y > 0.5); if (i >= 0) { const b = this.bubbles.pop(i); this.onPop(b.pos); } }
     });
     on('motion', (r) => this.setCalm(r));
-    setTimeout(() => this.warmUp(), 2500);
+    // build the other scenes later: after the opening film (so Bông and Len walk in smoothly), or as soon as
+    // you start scrolling, or almost at once when the page opens further down
+    const later = () => this.idleBuild();
+    setTimeout(later, window.scrollY > 60 || this.calm ? 600 : 8500);
+    addEventListener('scroll', later, { once: true, passive: true });
     document.addEventListener('visibilitychange', () => { this.clock.getDelta(); });
   }
 
@@ -1158,7 +1212,7 @@ export class World {
       const bi = this.bubbles.hit(this.ray.ray, (v) => v.add(W.group.position));
       if (bi >= 0) return { kind: 'bubble', i: bi };
     }
-    if (this.places.fabric.group.visible) {
+    if (this.places.fabric && this.places.fabric.group.visible && this.clothes) {
       for (const cl of this.clothes) { const h = this.ray.intersectObject(cl.c.mesh, false)[0]; if (h) return { kind: 'cloth', cloth: cl.c, local: cl.c.mesh.worldToLocal(h.point.clone()) }; }
     }
     return null;
@@ -1297,7 +1351,7 @@ export class World {
       const pl = this.places[key];
       if (!pl.group.visible) continue;
       pl.update && pl.update(dt, t, pl.p);
-      for (const c of pl.creatures) if (c !== this.comp.dog && c !== this.comp.cat) {
+      for (const c of pl.creatures) if (!this.comp || (c !== this.comp.dog && c !== this.comp.cat)) {
         if (!c.look && c.autonomous) c.lookAt(this.pointerWorld(this.camera, this.camera.position.distanceTo(c.root.getWorldPosition(V()))), 0.8);
         // hovering near a friend makes it curious
         if (c.hoverT && this.time - c.hoverT < 0.15 && !c.busy() && !['happy', 'sleep', 'curious', 'play'].includes(c.state) && !c.driven) c.emote('curious', 1.2);
@@ -1314,8 +1368,7 @@ export class World {
       }
     }
     const compOn = C.cur === 'sky' && (C.k < 0.5 || !C.next) || (C.next === 'sky' && C.k > 0.7);
-    this.updateCompanions(dt, t, compOn);
-    if (compOn) { this.comp.dog.update(dt); this.comp.cat.update(dt); }
+    if (this.comp) { this.updateCompanions(dt, t, compOn); if (compOn) { this.comp.dog.update(dt); this.comp.cat.update(dt); } }
     this.updateFx(dt);
     if (this.renderer.shadowMap.enabled) this.renderer.shadowMap.needsUpdate = (this.frameN++ % 2) === 0;
     this.renderer.render(this.scene, this.camera);

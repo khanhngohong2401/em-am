@@ -213,7 +213,12 @@ Về ngôn ngữ:
 ## 8. Hiệu năng, khả năng truy cập, dự phòng
 
 - Mỗi mũi chỉ thêu chỉ tốn 60 tam giác (40 trên máy yếu). Các sợi chỉ không đổ bóng; lớp đệm phía sau đổ bóng thay. Nhờ vậy tổng số tam giác ở trang đầu giảm từ 2,86 triệu xuống 2,19 triệu.
-- 2,5 giây sau khi tải, `warmUp()` biên dịch sẵn shader của từng cảnh khi trình duyệt rảnh (`compileAsync`).
+- **Mở trang không đứng hình (sửa sau v7).** Trước đây trang dựng cả 7 cảnh 3D và biên dịch shader trong một lần chạy liền, làm trang đơ khoảng 7,8 giây (đo trên Chrome headless, GPU Intel). Bây giờ:
+  - chỉ dựng cảnh đầu tiên, chia thành nhiều bước nhỏ (`init()` / `buildWelcome()` nghỉ giữa các bước);
+  - shader của cảnh đầu được biên dịch song song (`prepare()` dùng `compileAsync`) trước khung hình đầu tiên;
+  - các cảnh còn lại dựng dần khi trình duyệt rảnh (`idleBuild()`), bắt đầu sau 8,5 giây hoặc ngay khi người xem cuộn; nếu cuộn nhanh tới một cảnh chưa dựng thì `ensure()` dựng ngay cảnh đó;
+  - `index.html` có `modulepreload` để tải three.js và các file 3D song song;
+  - đo lại: tác vụ dài nhất còn khoảng 0,5–0,7 giây (trước là 7,8 giây). Có mốc thời gian `emam:build/built/compiled/first-frame` trong DevTools → Performance.
 - Viewer 360° và game chỉ tải khi cuộn tới gần. Vòng lặp dừng khi tab ẩn.
 - **Chuyển động luôn bật.** Đã bỏ nút "Motion: on/off" theo yêu cầu của nhóm. Chỉ khi thiết bị của người xem bật cài đặt trợ năng "giảm chuyển động" (`prefers-reduced-motion`) thì trang mới chạy bản tĩnh, và đổi theo ngay khi cài đặt đó thay đổi:
   - logo hiện đủ ngay, không hiệu ứng chỉ trượt, chữ không trượt lên;
@@ -245,6 +250,7 @@ Công cụ:
 | Game: Bông nằm ngủ trên đệm, Len ngủ cạnh đệm; dòng "pretend bed" vẫn có | ✅ |
 | Mưa mảnh, không còn "tấm ván" sát camera | ✅ chụp cảnh mưa |
 | Cả trang: máy tính + điện thoại, không tràn ngang, console không lỗi | ✅ |
+| Sau khi sửa lỗi đứng hình lúc mở: mở màn, cả trang (máy tính + điện thoại), game, giảm chuyển động vẫn chạy đúng; console không lỗi | ✅ chạy lại toàn bộ |
 
 ### ✅ Đã kiểm thử thực tế (bản v6)
 
