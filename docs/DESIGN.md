@@ -215,7 +215,7 @@ Về ngôn ngữ:
 - Mỗi mũi chỉ thêu chỉ tốn 60 tam giác (40 trên máy yếu). Các sợi chỉ không đổ bóng; lớp đệm phía sau đổ bóng thay. Nhờ vậy tổng số tam giác ở trang đầu giảm từ 2,86 triệu xuống 2,19 triệu.
 - 2,5 giây sau khi tải, `warmUp()` biên dịch sẵn shader của từng cảnh khi trình duyệt rảnh (`compileAsync`).
 - Viewer 360° và game chỉ tải khi cuộn tới gần. Vòng lặp dừng khi tab ẩn.
-- **Giảm chuyển động** (`prefers-reduced-motion` hoặc nút "Motion"):
+- **Chuyển động luôn bật.** Đã bỏ nút "Motion: on/off" theo yêu cầu của nhóm. Chỉ khi thiết bị của người xem bật cài đặt trợ năng "giảm chuyển động" (`prefers-reduced-motion`) thì trang mới chạy bản tĩnh, và đổi theo ngay khi cài đặt đó thay đổi:
   - logo hiện đủ ngay, không hiệu ứng chỉ trượt, chữ không trượt lên;
   - Thread of Love hiện đủ ngay;
   - camera cắt cảnh, nhân vật đứng yên.

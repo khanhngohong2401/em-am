@@ -19,9 +19,9 @@
 <script>
   (function (d) {
     var h = d.documentElement; h.classList.remove('no-js'); h.classList.add('js');
-    var pref = null; try { pref = localStorage.getItem('emam-motion'); } catch (e) {}
-    var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (pref === 'off' || (pref === null && sys)) h.classList.add('reduce-motion');
+    // motion is always on, unless the device itself asks for reduced motion (accessibility setting)
+    try { localStorage.removeItem('emam-motion'); } catch (e) {} // forget the old on/off button's choice
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('reduce-motion');
   })(document);
 </script>
 <script type="importmap">
@@ -75,7 +75,6 @@
     </ul>
   </nav>
   <div class="nav-tools">
-    <button class="motion-btn" type="button" id="motionToggle" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion: on</span></button>
     <a class="btn btn-sun btn-sm nav-cta" href="#play">Sew a bed!</a>
     <button class="nav-burger" type="button" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>

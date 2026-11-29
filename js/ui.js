@@ -180,17 +180,14 @@ function updateNav() {
   $('#navProgress').style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ')';
 }
 
-/* ---------------- Motion toggle ---------------- */
+/* ---------------- Motion ----------------
+   Motion is always on; there is no on/off button. The only exception is a visitor whose device asks for
+   reduced motion (an accessibility setting): then the calm version shows, and it follows the setting live. */
 function initMotion() {
-  const b = $('#motionToggle'), label = $('.motion-label', b);
-  const sync = () => { const r = reduced(); b.setAttribute('aria-pressed', String(!r)); label.textContent = r ? 'Motion: off' : 'Motion: on'; b.title = r ? 'Turn animations on' : 'Turn animations off'; };
-  sync();
-  b.addEventListener('click', () => {
-    root.classList.toggle('reduce-motion');
-    try { localStorage.setItem('emam-motion', reduced() ? 'off' : 'on'); } catch (e) {}
-    sync(); emit('motion', reduced());
-    toast(reduced() ? 'Calm mode: big movements are off.' : 'Motion is back on. Have fun!');
-  });
+  const mq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  if (!mq) return;
+  const apply = () => { const r = mq.matches; if (r === reduced()) return; root.classList.toggle('reduce-motion', r); emit('motion', r); };
+  if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
 }
 
 /* ---------------- Scroll-driven scene text (beats, workshop steps, impact) ---------------- */
