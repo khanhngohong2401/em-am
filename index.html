@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Em Ấm · Soft beds for little friends</title>
+<meta name="description" content="Em Ấm is a student project from HCMUT. We collected old clothes and fabric scraps and sewed 9 soft, washable beds for rescue dogs.">
+<meta name="theme-color" content="#56B7E8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Em Ấm · Soft beds for little friends">
+<meta property="og:description" content="A little old fabric, sewn into a little love. 9 handmade beds for rescue dogs.">
+<meta property="og:image" content="images/herizon-fb.jpg">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Coiny&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function (d) {
+    var h = d.documentElement; h.classList.remove('no-js'); h.classList.add('js');
+    var pref = null; try { pref = localStorage.getItem('emam-motion'); } catch (e) {}
+    var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (pref === 'off' || (pref === null && sys)) h.classList.add('reduce-motion');
+  })(document);
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/smooth.js"></script>
+<script type="module" src="js/ui.js"></script>
+<script type="module" src="js/3d/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- satin sheen only (no colour): laid over a currentColor fill so each icon takes its own floss colour -->
+    <pattern id="satinOv" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect y="0" width="5" height="1.3" fill="#fff" opacity=".32"/><rect y="3.6" width="5" height="1.1" fill="#000" opacity=".13"/></pattern>
+    <filter id="puff" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feOffset dx=".6" dy="1.4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="sh-paw"><ellipse cx="24" cy="31" rx="10.5" ry="8.5"/><ellipse cx="12.5" cy="19.5" rx="4.4" ry="5.6" transform="rotate(-22 12.5 19.5)"/><ellipse cx="20" cy="12.5" rx="4.4" ry="5.8" transform="rotate(-6 20 12.5)"/><ellipse cx="28.5" cy="12.5" rx="4.4" ry="5.8" transform="rotate(8 28.5 12.5)"/><ellipse cx="36" cy="19.5" rx="4.4" ry="5.6" transform="rotate(24 36 19.5)"/></g>
+    <g id="sh-cat"><path d="M10 40c-1-10 1-17 4-22l-2-11 9 6c2-.6 4-.6 6 0l9-6-2 11c3 5 5 12 4 22z"/></g>
+    <g id="sh-heart"><path d="M24 41C11 32 5 25 5 17.5 5 11.5 9.6 7 15 7c3.8 0 7 2 9 5 2-3 5.2-5 9-5 5.4 0 10 4.5 10 10.5C43 25 37 32 24 41z"/></g>
+    <g id="sh-cross"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z"/></g>
+    <symbol id="i-paw" viewBox="0 0 48 48"><g filter="url(#puff)"><use href="#sh-paw" fill="currentColor"/><use href="#sh-paw" fill="url(#satinOv)" stroke="#594437" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"/></g></symbol>
+    <symbol id="i-cat" viewBox="0 0 48 48"><g filter="url(#puff)"><use href="#sh-cat" fill="currentColor"/><use href="#sh-cat" fill="url(#satinOv)" stroke="#594437" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"/></g><g fill="#594437"><ellipse cx="19" cy="26" rx="1.9" ry="2.6"/><ellipse cx="29" cy="26" rx="1.9" ry="2.6"/><path d="M22.6 31h2.8l-1.4 1.8z"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><g filter="url(#puff)"><use href="#sh-heart" fill="currentColor"/><use href="#sh-heart" fill="url(#satinOv)" stroke="#594437" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"/></g></symbol>
+    <symbol id="i-cross" viewBox="0 0 48 48"><g filter="url(#puff)"><use href="#sh-cross" fill="currentColor"/><use href="#sh-cross" fill="url(#satinOv)" stroke="#594437" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round"/></g></symbol>
+    <symbol id="i-needle" viewBox="0 0 48 48"><path d="M9 39 38 10" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/><ellipse cx="36.5" cy="11.5" rx="3.2" ry="1.4" transform="rotate(-45 36.5 11.5)" fill="none" stroke="#9AA7B8" stroke-width="1.4"/><path d="M36 12c6 6 2 14-6 18s-12 9-10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+
+<!-- ===== The 3D world (fixed, behind everything) ===== -->
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+<div class="world-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="world-veil" id="veil" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#home" aria-label="Em Ấm, back to top"><img src="images/logo.webp" alt="Em Ấm" width="150" height="57"></a>
+  <nav class="nav-menu" id="navMenu" aria-label="Main">
+    <ul>
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#story" data-nav="story">Story</a></li>
+      <li><a href="#workshop" data-nav="workshop">Workshop</a></li>
+      <li><a href="#impact" data-nav="impact">Impact</a></li>
+      <li><a href="#journey" data-nav="journey">Journey</a></li>
+      <li><a href="#fabric-guide" data-nav="fabric-guide">Fabric guide</a></li>
+      <li><a href="#team" data-nav="team">Team</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-tools">
+    <button class="motion-btn" type="button" id="motionToggle" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion: on</span></button>
+    <a class="btn btn-sun btn-sm nav-cta" href="#play">Sew a bed!</a>
+    <button class="nav-burger" type="button" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-progress" aria-hidden="true"><span id="navProgress"></span></div>
+</header>
+
+<main id="main">
+
+<!-- ===== SCENE 01 · WELCOME ===== -->
+<section class="scene scene--hero" id="home" data-scene="welcome" style="--len:170vh">
+  <div class="sticky">
+    <div class="hero-copy">
+      <p class="hero-kicker">A student non-profit project · HCMUT</p>
+      <h1 class="hero-title">
+        <span class="hero-logo" lang="vi">Em Ấm</span>
+        <span class="hero-slogan" lang="vi">Gom chút cũ, may thành chút thương.</span>
+        <span class="hero-sub">Gather a little old, sew a little love.</span>
+        <svg class="hero-floss" viewBox="0 0 360 40" aria-hidden="true" focusable="false"><defs><mask id="hfMask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="380" height="60"><path class="hf-mask" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/></mask></defs><path class="hf-shadow" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/><path class="hf-base" pathLength="1" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/><path class="hf-twist" mask="url(#hfMask)" d="M6 22 C 56 8, 104 34, 160 21 S 258 8, 300 21 C 322 28, 342 22, 338 10 C 334 0, 316 6, 322 18 C 328 30, 346 28, 356 20"/></svg>
+      </h1>
+      <p class="hero-desc">Old clothes and fabric scraps, sewn into <strong>soft, washable beds</strong> for rescue dogs.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-candy" href="#story">Start the journey <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></a>
+        <a class="btn btn-glass" href="#impact">See what we did</a>
+      </div>
+    </div>
+    <div class="hero-play" role="group" aria-label="Play with Bông and Len">
+      <p class="hero-play-tip"><b>Psst!</b> Click Bông, pet Len, tap a pom-pom or drag the yellow yarn.</p>
+      <div class="hero-play-btns">
+        <button type="button" class="chip chip--glass" data-pet="dog">Say hi to Bông</button>
+        <button type="button" class="chip chip--glass" data-pet="cat">Pet Len</button>
+        <button type="button" class="chip chip--glass" data-pet="yarn">Roll the yarn</button>
+        <button type="button" class="chip chip--glass" data-pet="bubble">Tap a pom-pom</button>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#story"><span class="scroll-cue-mouse" aria-hidden="true"><i></i></span>Scroll to unroll the story</a>
+  </div>
+</section>
+
+<!-- ===== SCENE 02 · FORGOTTEN FABRIC ===== -->
+<section class="scene scene--fabric" id="story" data-scene="fabric" style="--len:360vh">
+  <div class="sticky">
+    <p class="scene-tag"><span>02</span> Forgotten fabric</p>
+    <div class="beat beat--a" data-beat="0,0.3">
+      <h2 class="puffy puffy--lg" data-split="drop">Old clothes sleep in the closet.</h2>
+      <p>Many shirts and pants are still good. But we forget them… or we throw them away.</p>
+    </div>
+    <div class="beat beat--b" data-beat="0.33,0.63">
+      <h2 class="puffy puffy--lg puffy--pink" data-split="drop">Somewhere, a dog sleeps on cold ground.</h2>
+      <p>At rescue shelters, many dogs need a soft, warm place to rest.</p>
+    </div>
+    <div class="beat beat--c" data-beat="0.66,1.01">
+      <h2 class="puffy puffy--lg puffy--mint" data-split="drop">What if one thread could connect them?</h2>
+      <p>Em Ấm collects old fabric and sews it into washable beds. <strong>Old for us, warm for them.</strong></p>
+      <blockquote class="quote">“Things we don’t need anymore can become warmth for another little life.”</blockquote>
+    </div>
+    <p class="scene-hint">Move your mouse over the fabric. Tap it on your phone. It’s soft!</p>
+  </div>
+</section>
+
+<!-- ===== SCENE 03 · THE LITTLE WORKSHOP ===== -->
+<section class="scene scene--workshop" id="workshop" data-scene="workshop" style="--len:640vh">
+  <div class="sticky">
+    <p class="scene-tag"><span>03</span> The little workshop</p>
+    <div class="ws-card" id="wsCard">
+      <div class="ws-top"><p class="ws-now" id="wsNow">Step 1 of 6</p><div class="ws-meter" aria-hidden="true"><span id="wsMeter"></span></div></div>
+      <ol class="ws-steps" id="wsSteps">
+        <li class="ws-step" data-step="0"><span class="ws-num">01</span><h3>Collect</h3><p>Friends, families and fabric shops gave us old clothes and fabric scraps.</p></li>
+        <li class="ws-step" data-step="1"><span class="ws-num">02</span><h3>Sort</h3><p>We sorted every piece by <b>material</b>, <b>condition</b> and <b>size</b>.</p></li>
+        <li class="ws-step" data-step="2"><span class="ws-num">03</span><h3>Wash &amp; dry</h3><p>Everything was washed clean and dried well. No dirty or damp fabric!</p></li>
+        <li class="ws-step" data-step="3"><span class="ws-num">04</span><h3>Measure &amp; cut</h3><p>We measured the fabric and cut it into neat squares.</p></li>
+        <li class="ws-step" data-step="4"><span class="ws-num">05</span><h3>Sew</h3><p>Stitch by stitch! Our team sewed <b>5 beds from 5 old T-shirts</b>. A kind friend sewed <b>4 more</b> from our fabric squares.</p></li>
+        <li class="ws-step" data-step="5"><span class="ws-num">06</span><h3>Fill &amp; close</h3><p>We filled the beds with soft cotton and closed them up. <b>9 beds</b>, ready to go!</p></li>
+      </ol>
+    </div>
+    <p class="scene-hint scene-hint--ws">Keep scrolling. Every scroll moves the workshop!</p>
+  </div>
+</section>
+
+<!-- ===== SCENE 04 · A BED COMES TO LIFE ===== -->
+<section class="scene scene--bed" id="bed" data-scene="bed" style="--len:340vh">
+  <div class="sticky">
+    <p class="scene-tag"><span>04</span> A bed comes to life</p>
+    <div class="beat beat--a" data-beat="0,0.3">
+      <h2 class="puffy puffy--lg" data-split="bounce">Four patches, one soft bed.</h2>
+      <p>Old fabric squares fly in and join together. Then soft cotton goes inside. Puff, puff!</p>
+    </div>
+    <div class="beat beat--b" data-beat="0.33,0.66">
+      <h2 class="puffy puffy--lg puffy--pink" data-split="bounce">Sniff, sniff… is it for me?</h2>
+      <p>Bông walks around the new bed. Once, twice…</p>
+    </div>
+    <div class="beat beat--c" data-beat="0.7,1.01">
+      <h2 class="puffy puffy--lg puffy--mint" data-split="bounce">Round and round… plop! Sweet dreams.</h2>
+      <p class="beat-note">Bông and Len are our cartoon friends. Our real beds went to rescue dogs at a shelter in Ho Chi Minh City.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 05 · OUR IMPACT ===== -->
+<section class="scene scene--impact" id="impact" data-scene="impact" style="--len:230vh">
+  <div class="sticky">
+    <p class="scene-tag"><span>05</span> Our impact</p>
+    <div class="impact-head">
+      <h2 class="puffy puffy--lg" data-split="pop">Small hands, real results</h2>
+      <p>All numbers come from our final project report.</p>
+    </div>
+    <ul class="stats" id="stats">
+      <li class="stat stat--hero" data-at="0.08"><span class="odo" data-to="9"></span><b>handmade beds</b><span>given to rescue dogs · 5 sewn by our team from 5 old T-shirts, 4 sewn by a kind friend</span></li>
+      <li class="stat" data-at="0.2"><span class="odo" data-to="3" data-unit="kg"></span><b>of cotton filling</b></li>
+      <li class="stat" data-at="0.3"><span class="odo" data-to="10"></span><b>weeks of work</b></li>
+      <li class="stat" data-at="0.4"><span class="odo" data-to="5"></span><b>team members</b></li>
+      <li class="stat" data-at="0.5"><span class="odo" data-to="8"></span><b>fanpage posts</b></li>
+      <li class="stat" data-at="0.6"><span class="odo" data-to="100" data-plus="1"></span><b>fanpage followers</b></li>
+      <li class="stat" data-at="0.7"><span class="odo" data-to="3000" data-plus="1"></span><b>people reached</b><span>through our fanpage</span></li>
+    </ul>
+    <figure class="impact-photo" data-beat="0.8,1.01">
+      <img src="images/week10.webp" alt="Our team smiles and holds the handmade beds and cushions, ready to give them away." width="1400" height="1050" loading="lazy">
+      <figcaption>Week 10: our beds, all ready to go. A real photo from our project.</figcaption>
+    </figure>
+    <p class="impact-thanks" data-beat="0.82,1.01">The shelter said <b>thank you</b>, and the dogs got softer places to sleep.</p>
+  </div>
+</section>
+
+<!-- ===== JOURNEY (10 weeks) ===== -->
+<section class="content sec-journey" id="journey" data-scene="sky">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">10 weeks · one thread</p>
+      <h2 class="puffy puffy--md" data-split="drop">Our journey, week by week</h2>
+    </header>
+    <div class="journey">
+      <svg class="journey-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path id="journeyPath" d="M50 0 C 90 80, 10 160, 50 250 S 90 420, 50 500 S 10 660, 50 750 S 90 920, 50 1000"/></svg>
+      <ol class="weeks" id="weeks">
+        <li class="week" style="--c:var(--butter)"><span class="week-tag">Week 1</span><h3>A big idea</h3><p>We set our goal, shared the jobs, and made a fanpage and a logo. We talked with a rescue shelter. They said yes, the dogs needed beds!</p></li>
+        <li class="week" style="--c:var(--bubble)"><span class="week-tag">Week 2</span><h3>Calling for fabric</h3><p>We asked people for old clothes, scraps and extra fabric. A fanpage alone was not enough, so we decided to build a website too.</p></li>
+        <li class="week" style="--c:var(--mint)"><span class="week-tag">Week 3</span><h3>First fabric arrives</h3><p>The first fabric came from kind donors and fabric shops. We shared our progress and made a demo website.</p></li>
+        <li class="week" style="--c:var(--sky)"><span class="week-tag">Week 4</span><h3>Website is live!</h3><p>Our website went online, so more people could read our story.</p></li>
+        <li class="week" style="--c:var(--lilac)"><span class="week-tag">Weeks 5–6</span><h3>Getting ready</h3><p>We gathered more fabric and got it ready for work.</p></li>
+        <li class="week" style="--c:var(--tangerine-soft)"><span class="week-tag">Weeks 7–9</span><h3>Making the beds</h3><p>We sorted, washed, dried, measured and cut. Then we sewed, filled and closed every bed.</p></li>
+        <li class="week week--last" style="--c:var(--butter)"><span class="week-tag">Week 10</span><h3>Delivery day</h3><p>We gave 9 beds to the shelter, made a recap video and wrote our final report.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FABRIC GUIDE with 360° viewer ===== -->
+<section class="content sec-guide" id="fabric-guide" data-scene="sky">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Fabric guide</p>
+      <h2 class="puffy puffy--md" data-split="drop">Which fabric makes a good pet bed?</h2>
+      <p class="sec-sub">Spin it, poke it, stretch it! Drag the fabric to turn it all the way around.</p>
+    </header>
+
+    <div class="guide">
+      <div class="viewer card" id="viewer" data-peek="cat">
+        <div class="viewer-stage">
+          <canvas id="fabricCanvas" tabindex="0" aria-label="3D fabric viewer. Use the arrow keys to turn the fabric." role="img"></canvas>
+          <div class="viewer-fallback">
+            <span class="swatch-big" id="viewerFallback"></span>
+            <p>Your browser can’t show the 3D fabric, but the guide still works!</p>
+          </div>
+          <p class="viewer-hint" id="viewerHint">Drag to spin 360° · Pull the fabric · Tap to poke it</p>
+          <p class="viewer-task" id="viewerTask" hidden></p>
+        </div>
+        <div class="viewer-tools" role="group" aria-label="Fabric viewer controls">
+          <button type="button" class="tool" data-tool="spin" aria-pressed="true">Auto spin</button>
+          <button type="button" class="tool" data-tool="wind" aria-pressed="false">Wind</button>
+          <button type="button" class="tool" data-tool="flip">Flip side</button>
+          <button type="button" class="tool" data-tool="zoom">Zoom</button>
+          <button type="button" class="tool tool--sun" data-tool="dry" hidden>Dry it in the sun</button>
+        </div>
+      </div>
+
+      <div class="guide-side">
+        <div class="fabric-tabs" role="tablist" aria-label="Fabrics" id="fabricTabs">
+          <button role="tab" class="ftab" data-fabric="cotton" aria-selected="true" aria-controls="fp-cotton" id="ft-cotton"><span class="ftab-sw sw-cotton"></span><span>Cotton &amp; old T-shirts</span><i class="st st--ok">Good</i></button>
+          <button role="tab" class="ftab" data-fabric="parachute" aria-selected="false" aria-controls="fp-parachute" id="ft-parachute" tabindex="-1"><span class="ftab-sw sw-parachute"></span><span>Parachute fabric</span><i class="st st--ok">Good</i></button>
+          <button role="tab" class="ftab" data-fabric="denim" aria-selected="false" aria-controls="fp-denim" id="ft-denim" tabindex="-1"><span class="ftab-sw sw-denim"></span><span>Old jeans</span><i class="st st--check">Check first</i></button>
+          <button role="tab" class="ftab" data-fabric="scraps" aria-selected="false" aria-controls="fp-scraps" id="ft-scraps" tabindex="-1"><span class="ftab-sw sw-scraps"></span><span>Scraps from fabric shops</span><i class="st st--check">Check first</i></button>
+          <button role="tab" class="ftab" data-fabric="metal" aria-selected="false" aria-controls="fp-metal" id="ft-metal" tabindex="-1"><span class="ftab-sw sw-metal"></span><span>Rivets, metal buttons &amp; zippers</span><i class="st st--no">Avoid</i></button>
+          <button role="tab" class="ftab" data-fabric="damp" aria-selected="false" aria-controls="fp-damp" id="ft-damp" tabindex="-1"><span class="ftab-sw sw-damp"></span><span>Dirty or damp fabric</span><i class="st st--no">Avoid</i></button>
+        </div>
+
+        <div class="fpanel card" role="tabpanel" id="fp-cotton" aria-labelledby="ft-cotton">
+          <p class="fp-role">Soft inner layer · soft cover</p>
+          <p>Old cotton T-shirts, bed sheets or worn shirts that are still clean. Soft, airy and gentle on skin. Great for the inner layer, or cut into strips and braid it into a filling.</p>
+          <p class="fp-warn"><b>Careful:</b> fold and sew the cut edges (or overlock them), so pets can’t pull out threads and swallow them.</p>
+          <ul class="fp-tips"><li>Wash in warm water before sewing.</li><li>Cut T-shirts into wide strips and braid them. No sewing machine needed!</li><li>Great for cool summer beds.</li></ul>
+          <div class="yt" data-yt="xaTwB2lfT4M" data-title="Make a pet bed from cotton and old T-shirts"></div>
+        </div>
+        <div class="fpanel card" role="tabpanel" id="fp-parachute" aria-labelledby="ft-parachute" hidden>
+          <p class="fp-role">Damp-proof bottom layer</p>
+          <p>Old windbreakers and parachute-fabric jackets make a bottom layer that keeps out damp and cold from wet cement floors.</p>
+          <p class="fp-warn"><b>Careful:</b> it is slippery and the edges fray when you cut it. Leave 2–3 cm extra at the edges and sew double stitches.</p>
+          <ul class="fp-tips"><li>Put the parachute side at the bottom, touching the floor.</li><li>Use cotton on top, so pets don’t get too hot.</li><li>Very helpful for half-open kennels in the rainy season.</li></ul>
+          <div class="yt" data-yt="bPnU98Vo-0s" data-title="Make a waterproof pet bed from a windbreaker"></div>
+        </div>
+        <div class="fpanel card" role="tabpanel" id="fp-denim" aria-labelledby="ft-denim" hidden>
+          <p class="fp-role">Strong outer cover · scratch-proof</p>
+          <p>Denim is strong and can handle claws, so it’s great for the outer cover. But check every metal part first. Fun fact: denim is blue on the front and white on the back. Flip it and see!</p>
+          <p class="fp-warn"><b>Careful:</b> you must remove (or cut off) all rivets, metal buttons and metal zippers before sewing.</p>
+          <ul class="fp-tips"><li>Use a thick needle (size 14–16) on a sewing machine.</li><li>Join the pant legs into one big flat rectangle.</li><li>Add a velcro opening, so the filling can come out for washing.</li></ul>
+          <div class="yt" data-yt="MOeN0uYdHQM" data-shorts="1" data-title="Make a bed cover from old jeans (Shorts)"></div>
+        </div>
+        <div class="fpanel card" role="tabpanel" id="fp-scraps" aria-labelledby="ft-scraps" hidden>
+          <p class="fp-role">Patchwork top</p>
+          <p>Scraps and extra fabric from fabric shops were a big source of material for Em Ấm. Sort each piece by material, condition and size.</p>
+          <p class="fp-warn"><b>Careful:</b> keep only pieces that are in good shape and big enough. If a piece is not clean, wash and dry it first.</p>
+          <ul class="fp-tips"><li>Put pieces of the same material together for even seams.</li><li>Small pieces can become a cute patchwork top.</li></ul>
+        </div>
+        <div class="fpanel card" role="tabpanel" id="fp-metal" aria-labelledby="ft-metal" hidden>
+          <p class="fp-role">Take them off before sewing</p>
+          <p>Metal parts from old clothes should never go inside a pet bed.</p>
+          <p class="fp-warn"><b>Must do:</b> take them all off before cutting. This is a must in the Em Ấm guide.</p>
+          <ul class="fp-tips"><li>Check waistbands, pockets and cuffs before you cut.</li><li>In the 3D viewer, tap each metal part to remove it!</li></ul>
+        </div>
+        <div class="fpanel card" role="tabpanel" id="fp-damp" aria-labelledby="ft-damp" hidden>
+          <p class="fp-role">Wash and dry it first</p>
+          <p>Our rule for fabric: old clothes must be washed clean and fully dried before packing.</p>
+          <p class="fp-warn"><b>Careful:</b> if fabric is still dirty or damp, wash it again and dry it fully before sorting and cutting.</p>
+          <ul class="fp-tips"><li>Wash in warm water and dry it completely.</li><li>In the 3D viewer, press “Dry it in the sun”.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prep-wrap">
+      <div class="prep card">
+        <h3>Get fabric ready in 4 steps</h3>
+        <ol class="prep-steps">
+          <li><b>Sort</b> by material, condition and size.</li>
+          <li><b>Remove</b> rivets, metal buttons and metal zippers.</li>
+          <li><b>Wash</b> in warm water and <b>dry</b> fully.</li>
+          <li><b>Measure, cut</b> and <b>finish the edges</b> before joining.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="content sec-team" id="team" data-scene="sky">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Meet the team</p>
+      <h2 class="puffy puffy--md" data-split="drop">Five patches, one bed</h2>
+      <p class="sec-sub">Tap a patch to meet the person behind it. All five of us collected fabric and sewed beds.</p>
+    </header>
+    <div class="team-grid">
+      <div class="quilt" id="quilt" role="group" aria-label="Team members">
+        <button class="patch" type="button" data-member="khanh" style="--pat:var(--pat-gingham)" aria-controls="member-khanh" aria-pressed="false"><img src="images/team/khanh.webp" alt="" width="520" height="406" loading="lazy" style="object-position:50% 30%"><span class="patch-name">Ngô Hồng Khánh</span></button>
+        <button class="patch" type="button" data-member="phuong" style="--pat:var(--pat-dots)" aria-controls="member-phuong" aria-pressed="false"><img src="images/team/phuong.webp" alt="" width="520" height="693" loading="lazy" style="object-position:50% 32%"><span class="patch-name">Đặng Thy Phương</span></button>
+        <button class="patch" type="button" data-member="linh" style="--pat:var(--pat-stripe)" aria-controls="member-linh" aria-pressed="false"><img src="images/team/linh.webp" alt="" width="520" height="693" loading="lazy" style="object-position:50% 25%"><span class="patch-name">Nguyễn Lê Thúy Linh</span></button>
+        <button class="patch" type="button" data-member="trang" style="--pat:var(--pat-mint)" aria-controls="member-trang" aria-pressed="false"><img src="images/team/trang.webp" alt="" width="367" height="328" loading="lazy" style="object-position:50% 30%"><span class="patch-name">Nguyễn Hoàng Minh Trang</span></button>
+        <button class="patch" type="button" data-member="tien" style="--pat:var(--pat-peach)" aria-controls="member-tien" aria-pressed="false"><img src="images/team/tien.webp" alt="" width="520" height="691" loading="lazy" style="object-position:50% 28%"><span class="patch-name">Trần Hạnh Tiên</span></button>
+        <div class="patch patch--thanks"><p><b>Thank you!</b> To the friend who sewed 4 more beds, to everyone who gave fabric, and to the fabric shops.</p></div>
+      </div>
+      <div class="team-panel card" id="teamPanel" aria-live="polite" data-peek="cat">
+        <article class="member" id="member-khanh">
+          <p class="m-role">Team leader · Website</p>
+          <h3>Ngô Hồng Khánh</h3>
+          <ul><li>Shared the tasks, checked progress and listened to everyone’s ideas</li><li>Built the website with Linh, a skill Khánh learned during the project</li><li>Contacted the rescue shelter and arranged help with sewing</li></ul>
+          <blockquote>“When we delivered the beds to the shelter, I felt moved, because our small effort made a real difference for animals who needed it.”</blockquote>
+        </article>
+        <article class="member" id="member-phuong" hidden>
+          <p class="m-role">Report · Fanpage look</p>
+          <h3>Đặng Thy Phương</h3>
+          <ul><li>Led the report outline and put the report together</li><li>Designed the look of our fanpage</li><li>Collected shelter information for the website</li></ul>
+          <blockquote>“I learned that effective communication requires both clarity and accuracy.”</blockquote>
+        </article>
+        <article class="member" id="member-linh" hidden>
+          <p class="m-role">Fanpage · Website · Video script</p>
+          <h3>Nguyễn Lê Thúy Linh</h3>
+          <ul><li>Created the Em Ấm fanpage</li><li>Built the website with Khánh</li><li>Wrote the script for our 10-week video</li></ul>
+          <blockquote>“Our dog beds were a small gift, but I hoped they could make the animals feel more comfortable.”</blockquote>
+        </article>
+        <article class="member" id="member-trang" hidden>
+          <p class="m-role">Content · Communication</p>
+          <h3>Nguyễn Hoàng Minh Trang</h3>
+          <ul><li>Planned content, posted our calls for fabric and ran the fanpage</li><li>Wrote the story for the website</li><li>Bought the cotton filling</li></ul>
+          <blockquote>“Creativity is not just about having ideas, but also about finding ways to turn them into something useful.”</blockquote>
+        </article>
+        <article class="member" id="member-tien" hidden>
+          <p class="m-role">Content · Fabric guide</p>
+          <h3>Trần Hạnh Tiên</h3>
+          <ul><li>Planned content, posted our calls for fabric and ran the fanpage</li><li>Wrote the fabric guide with pet-safety tips</li><li>Sorted the fabric</li></ul>
+          <blockquote>“Small, practical efforts can make a truly meaningful community impact.”</blockquote>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="content sec-contact" id="contact" data-scene="sky">
+  <div class="wrap">
+    <div class="contact card" data-peek="dog">
+      <svg class="contact-icon" style="color:#F278A0" aria-hidden="true"><use href="#i-heart"/></svg>
+      <div>
+        <p class="kicker">Say hi</p>
+        <h2 class="stitch-title">Want to talk with us?</h2>
+        <p>Our 10-week project is finished. We are <b>not collecting fabric or money</b> now.</p>
+        <p>You can still send a message to our fanpage: say hello, ask a question, or ask how to sew a bed from old clothes. We are happy to help!</p>
+        <div class="contact-ctas">
+          <a class="btn btn-sun" href="https://www.facebook.com/p/Em-%E1%BA%A4m-%C4%90%E1%BB%87m-%C3%8Am-Trao-Em-61594355346298/" target="_blank" rel="noopener">Message the Em Ấm fanpage</a>
+          <a class="btn btn-glass" href="#fabric-guide">Read the fabric guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLAY: SEW A LITTLE BED (3D) ===== -->
+<section class="content sec-play" id="play" data-scene="sky">
+  <div class="wrap">
+    <header class="sec-head sec-head--center">
+      <p class="kicker">Mini game</p>
+      <h2 class="puffy puffy--md" data-split="bounce" lang="vi">May một chút thương</h2>
+      <p class="sec-en">Sew a little love</p>
+      <p class="sec-sub">Pick fabric patches, sew them with real stitches, add cotton… then watch Bông try your bed.</p>
+    </header>
+    <div class="game card" id="game">
+      <ol class="g-steps" aria-label="Game steps">
+        <li data-gstep="1" class="is-on">Pick fabric</li><li data-gstep="2">Sew</li><li data-gstep="3">Add cotton</li><li data-gstep="4">Give it</li>
+      </ol>
+      <div class="g-body">
+        <div class="g-stage">
+          <canvas id="gameCanvas" aria-label="3D sewing table with a pet bed. Drag empty space to turn the table." role="img"></canvas>
+          <div class="g-fallback"><p>Your browser can’t show the 3D game. You can still read how we made the beds in the Workshop part above!</p></div>
+          <p class="g-toast" id="gToast" aria-hidden="true"></p>
+        </div>
+        <div class="g-panel">
+          <div class="g-sec" data-gpanel="1">
+            <p class="g-hint">1. Choose a fabric. 2. Tap a patch on the bed (or drag the fabric onto it).</p>
+            <div class="g-palette" id="gPalette" role="radiogroup" aria-label="Fabrics"></div>
+            <div class="g-slots" id="gSlots" role="group" aria-label="Bed patches">
+              <button type="button" data-slot="0">Back left</button><button type="button" data-slot="1">Back right</button>
+              <button type="button" data-slot="2">Front left</button><button type="button" data-slot="3">Front right</button>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="gRandom">Surprise me!</button>
+          </div>
+          <div class="g-sec" data-gpanel="2" hidden>
+            <p class="g-hint">Press and hold to sew all around the edge. (Space or Enter works too!)</p>
+            <button type="button" class="g-sew" id="gSew"><span>Hold to sew</span><span class="g-meter"><i id="gSewBar"></i></span></button>
+          </div>
+          <div class="g-sec" data-gpanel="3" hidden>
+            <p class="g-hint">Tap the cotton puffs in 3D, or use the button. The bed gets fluffy!</p>
+            <button type="button" class="btn btn-sun btn-sm" id="gPuff">Add a cotton puff (<span id="gPuffLeft">3</span> left)</button>
+          </div>
+          <div class="g-sec" data-gpanel="4" hidden>
+            <p class="g-hint">Your bed is ready! Sew a little heart on top, then let Bông try it.</p>
+            <div class="g-gift"><button type="button" class="btn btn-sun" data-gift="dog">Sew the heart &amp; call Bông</button></div>
+          </div>
+          <div class="g-sec g-done" data-gpanel="5" hidden>
+            <p class="g-final puffy puffy--sm" lang="vi">Gom chút cũ, may thành chút thương.</p>
+            <p class="g-final-en">Gather a little old, sew a little love.</p>
+            <p class="g-disclaimer">This is a pretend bed to show how we made them. It is not a real donation, and our numbers do not change.</p>
+            <div class="g-gift"><a class="btn btn-sun btn-sm" href="#fabric-guide">How to make a real one</a><button type="button" class="btn btn-glass btn-sm" id="gAgain">Sew another one</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="gLive" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 06 · A WARM ENDING ===== -->
+<section class="scene scene--ending" id="ending" data-scene="ending" style="--len:190vh">
+  <div class="sticky">
+    <div class="ending-copy">
+      <p class="scene-tag scene-tag--center"><span>06</span> A warm ending</p>
+      <p class="ending-vi" lang="vi">Không phải điều gì cũ cũng đã hết giá trị. Đôi khi, chỉ cần thêm một chút yêu thương, chúng ta có thể bắt đầu một câu chuyện mới.</p>
+      <p class="ending-quote">Not everything old has lost its value. Sometimes, with a little love, we can start a new story.</p>
+      <div class="ending-ctas">
+        <a class="btn btn-sun" href="https://www.facebook.com/p/Em-%E1%BA%A4m-%C4%90%E1%BB%87m-%C3%8Am-Trao-Em-61594355346298/" target="_blank" rel="noopener">Say hi on our fanpage</a>
+        <a class="btn btn-glass" href="#fabric-guide">Learn how to make a bed</a>
+        <button class="btn btn-glass" type="button" id="shareBtn">Share the story</button>
+      </div>
+      <nav class="ending-nav" aria-label="Go back to a part of the story">
+        <a href="#home">Home</a><a href="#story">Story</a><a href="#workshop">Workshop</a><a href="#impact">Impact</a><a href="#journey">Journey</a><a href="#fabric-guide">Fabric guide</a><a href="#team">Team</a><a href="#play">Sew a bed</a>
+      </nav>
+      <p class="ending-note">Bông and Len are our cartoon friends. Our 9 real beds went to rescue dogs. Shh… they are sleeping.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="images/logo.webp" alt="Em Ấm" width="190" height="72" loading="lazy">
+    <div>
+      <p><b lang="vi">Em Ấm · Đệm Êm Trao Em</b><br><i lang="vi">Gom chút cũ, may thành chút thương.</i><br><i>Gather a little old, sew a little love.</i></p>
+      <p>A Business Communication project by team HERizon, Faculty of Industrial Management, Ho Chi Minh City University of Technology (HCMUT, VNU-HCM).</p>
+      <p><a href="https://www.facebook.com/p/Em-%E1%BA%A4m-%C4%90%E1%BB%87m-%C3%8Am-Trao-Em-61594355346298/" target="_blank" rel="noopener">Em Ấm fanpage</a> · Real-time 3D world made with three.js (the embroidery, wool, quilts and fur are all made in code) · Guide videos belong to their YouTube creators.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
